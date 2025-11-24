@@ -1,0 +1,79 @@
+@use '../abstract' as *;
+
+.design1-wrapper {
+  background-color: $bg-grey;
+  padding: $spacing-xxl;
+  height: 100%;
+
+  &__card {
+    @include flex;
+    gap: $spacing-xxl;
+    height: 100%;
+    padding: $spacing-xl*2 $spacing-xl $spacing-xl $spacing-xl;
+    box-shadow: 0 .5rem .5rem rgba(0, 0, 0, .1019607843);
+    position: relative;
+
+    &::before {
+      @include ellipse;
+      z-index: 10;
+    }
+  }
+
+  &__post {
+    height: 100%;
+    position: relative;
+
+    .field--name-field-blog-image {
+      height: 100%;
+
+      img {
+        @include image-style;
+        border-radius: 0;
+        height: 79%;
+      }
+    }
+
+    &--overlay {
+      position: absolute;
+      content: "";
+      height: 100%;
+      width: 40%;
+      // background-color: $overlay-color;
+      background: linear-gradient(to bottom, $overlay-color 79%, $purple 21%);
+      inset: 0;
+
+      a {
+        @include text-center;
+        position: absolute;
+        bottom: 0;
+        padding: $spacing-md;
+        text-transform: uppercase;
+        color: $bg-white;
+        width: 100%;
+        background-color: $purple;
+      }
+    }
+  }
+
+  &__info {
+    h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    h5 {
+      font-size: 1rem;
+    }
+  }
+}
+@media (max-width: $breakpoint-lg) {
+  .design1-wrapper {
+    &__post {
+      &--overlay {
+        a {
+          font-size: 0.7rem;
+        }
+      }
+    }
+  }
+}
