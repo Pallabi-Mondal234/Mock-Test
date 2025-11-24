@@ -1,0 +1,51 @@
+<?php
+
+/**
+ * Implements hook_preprocess_node for switching view mode.
+ * 
+ * @param array $variables
+ *   An array of variables which include rendered node information.
+ */
+function custom_theme_preprocess_node(&$variables) {
+  if ($variables['view_mode'] == 'blogs_listing') {
+    $node = $variables['node'];
+    $design = $node->field_design->value;
+    $new_view_mode = '';
+    switch ($design) {
+      case 'design1':
+        $new_view_mode = 'design1';
+        break;
+      case 'design2':
+        $new_view_mode = 'design2';
+        break;
+      case 'design3':
+        $new_view_mode = 'design3';
+    }
+
+    if (!empty($new_view_mode)) {
+      $view_builder = \Drupal::entityTypeManager()->getViewBuilder('node');
+
+      // Build the render array for the specific node and the NEW view mode.
+      $new_build = $view_builder->view($node, $new_view_mode);
+
+      $variables['content']['#access'] = FALSE;
+
+      // Replace the current content render array and view mode.
+      $variables['content'] = $new_build;
+      $variables['view_mode'] = $new_view_mode;
+    }
+  }
+}
+
+/**
+ * Attch library in blogs page.
+ * 
+ * @param array $variables
+ *   An array of variables which include rendered node information.
+ */
+function custom_theme_preprocess_page(array &$variables) {
+  $alias = \Drupal::service('path_alias.manager')->getAliasByPath(\Drupal::service('path.current')->getPath());
+  if ($alias === '/blogs') {
+    $variables['#attached']['library'][] = 'custom_theme/design';
+  }
+}

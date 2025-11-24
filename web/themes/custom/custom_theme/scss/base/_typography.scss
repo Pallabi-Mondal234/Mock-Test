@@ -1,0 +1,9 @@
+@use '../abstract' as *;
+@use '../base/fonts';
+
+body,html {
+  font-family: 'Roboto';
+  font-weight: 400;
+  overflow-x: hidden;
+  background-color: $bg-color;
+}
