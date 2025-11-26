@@ -1,0 +1,9 @@
+@use '../abstract' as *;
+@use '../base/fonts';
+
+body,html {
+  font-family: $font-base;
+  font-weight: 200;
+  overflow-x: hidden;
+  background-color: $bg-color;
+}

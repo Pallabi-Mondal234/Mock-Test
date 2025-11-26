@@ -1,0 +1,48 @@
+@use './variables' as *;
+
+@mixin text-center {
+  text-align: center;
+}
+
+@mixin margin-bottom-0 {
+  margin-bottom: 0;
+}
+
+@mixin ellipse {
+  position: absolute;
+  content: "";
+  height: 10px;
+  width: 21%;
+  background-color: $dark-grey;
+  border-radius: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 5%;
+}
+
+@mixin circle {
+  position: absolute;
+  content: "";
+  height: 35px;
+  width: 35px;
+  background-color: $bg-grey;
+  bottom: 2%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+}
+
+@mixin image-style {
+  width: 100%;
+  border-radius: 50%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+@mixin flex {
+  padding: $spacing-xl $spacing-lg;
+  background-color: $bg-white;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
