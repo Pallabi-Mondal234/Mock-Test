@@ -24,13 +24,8 @@ function custom_theme_preprocess_node(&$variables) {
 
     if (!empty($new_view_mode)) {
       $view_builder = \Drupal::entityTypeManager()->getViewBuilder('node');
-
-      // Build the render array for the specific node and the NEW view mode.
       $new_build = $view_builder->view($node, $new_view_mode);
-
       $variables['content']['#access'] = FALSE;
-
-      // Replace the current content render array and view mode.
       $variables['content'] = $new_build;
       $variables['view_mode'] = $new_view_mode;
     }

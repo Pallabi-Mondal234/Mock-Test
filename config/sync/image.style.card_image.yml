@@ -1,0 +1,15 @@
+uuid: d6011301-a245-4544-b3b2-a50eea17a20b
+langcode: en
+status: true
+dependencies: {  }
+name: card_image
+label: 'Card Image'
+effects:
+  faa5011e-eb49-4d34-9592-66e0ef562066:
+    uuid: faa5011e-eb49-4d34-9592-66e0ef562066
+    id: image_scale_and_crop
+    weight: 1
+    data:
+      width: 400
+      height: 400
+      anchor: center-center

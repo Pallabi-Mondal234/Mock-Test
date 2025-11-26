@@ -9,7 +9,7 @@
     @include flex;
     gap: $spacing-xxl;
     height: 100%;
-    padding: $spacing-xl*2 $spacing-xl $spacing-xl $spacing-xl;
+    padding: 4rem $spacing-xl $spacing-xl $spacing-xl;
     box-shadow: 0 .5rem .5rem rgba(0, 0, 0, .1019607843);
     position: relative;
 
@@ -20,42 +20,55 @@
   }
 
   &__post {
-    height: 100%;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
     position: relative;
 
-    .field--name-field-blog-image {
+    &__img {
+      flex: 3;
       height: 100%;
 
-      img {
-        @include image-style;
-        border-radius: 0;
-        height: 79%;
+      .field--name-field-blog-image {
+        height: 100%;
+
+        img {
+          @include image-style;
+          border-radius: 0;
+          height: 100%;
+        }
       }
     }
 
-    &--overlay {
-      position: absolute;
-      content: "";
-      height: 100%;
-      width: 40%;
-      // background-color: $overlay-color;
-      background: linear-gradient(to bottom, $overlay-color 79%, $purple 21%);
-      inset: 0;
-
+    &__title {
+      max-width: 40%;
+      flex: 1;
+      position: relative;
       a {
         @include text-center;
-        position: absolute;
-        bottom: 0;
-        padding: $spacing-md;
+        padding: $spacing-lg;
         text-transform: uppercase;
         color: $bg-white;
         width: 100%;
         background-color: $purple;
+        position: absolute;
+        bottom: 0;
       }
+    }
+
+    &::before {
+      position: absolute;
+      content: "";
+      height: 100%;
+      width: 40%;
+      background: linear-gradient(to bottom, $overlay-color 75%, $purple 21%);
+      inset: 0;
     }
   }
 
   &__info {
+    color: $text-color;
+
     h3 {
       font-size: 1.2rem;
       font-weight: 700;
@@ -66,6 +79,7 @@
     }
   }
 }
+
 @media (max-width: $breakpoint-lg) {
   .design1-wrapper {
     &__post {

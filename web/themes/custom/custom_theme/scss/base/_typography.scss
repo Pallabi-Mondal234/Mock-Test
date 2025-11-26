@@ -2,8 +2,8 @@
 @use '../base/fonts';
 
 body,html {
-  font-family: 'Roboto';
-  font-weight: 400;
+  font-family: $font-base;
+  font-weight: 200;
   overflow-x: hidden;
   background-color: $bg-color;
 }

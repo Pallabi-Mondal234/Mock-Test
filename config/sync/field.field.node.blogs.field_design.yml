@@ -1,0 +1,21 @@
+uuid: ff12f3f6-e016-420c-8ca2-33f0b2f48624
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_design
+    - node.type.blogs
+  module:
+    - options
+id: node.blogs.field_design
+field_name: field_design
+entity_type: node
+bundle: blogs
+label: Design
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

@@ -1,0 +1,11 @@
+uuid: 227e6378-4650-45fd-b960-a1c513a24d5c
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: node.blogs_listing
+label: 'Blogs Listing'
+description: ''
+targetEntityType: node
+cache: true
