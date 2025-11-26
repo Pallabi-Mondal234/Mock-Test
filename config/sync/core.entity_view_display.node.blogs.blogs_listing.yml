@@ -1,0 +1,35 @@
+uuid: 2d1aaf5a-3af4-4993-b752-0af394d20726
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.blogs_listing
+    - field.field.node.blogs.body
+    - field.field.node.blogs.field_author
+    - field.field.node.blogs.field_blog_image
+    - field.field.node.blogs.field_design
+    - node.type.blogs
+  module:
+    - options
+    - user
+id: node.blogs.blogs_listing
+targetEntityType: node
+bundle: blogs
+mode: blogs_listing
+content:
+  field_design:
+    type: list_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  body: true
+  field_author: true
+  field_blog_image: true

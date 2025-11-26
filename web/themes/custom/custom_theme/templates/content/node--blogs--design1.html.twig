@@ -1,8 +1,8 @@
 <div class="design1-wrapper">
   <div class="design1-wrapper__card">
     <div class="design1-wrapper__post">
-      {{ content.field_blog_image }}
-      <div class="design1-wrapper__post--overlay"><a href="{{ url }}" rel="bookmark">{{ label }}</a></div>
+      <div class="design1-wrapper__post__img">{{ content.field_blog_image }}</div>
+      <div class="design1-wrapper__post__title"><a href="{{ url }}" rel="bookmark">{{ label }}</a></div>
     </div>
     <div class="design1-wrapper__info">
       <h3>{{ content.field_author|render|striptags|upper }}</h3>

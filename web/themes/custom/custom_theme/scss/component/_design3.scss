@@ -1,7 +1,7 @@
 @use '../abstract' as *;
 
 .design3-wrapper {
-  padding: $spacing-xxl*1.5 $spacing-xl;
+  padding: 3rem $spacing-xl;
   background-color: $light-pink;
   height: 100%;
 
@@ -32,17 +32,14 @@
         color: $bg-white;
 
         p {
-          display: -webkit-box;
-          -webkit-line-clamp: 4;
-          -webkit-box-orient: vertical;
-          overflow: hidden;
+          color: $bg-white;
         }
 
         &::after {
           @include ellipse;
           height: 4px;
           width: 10%;
-          top: 40%;
+          top: 27%;
           background-color: $design2-bg;
         }
       }
@@ -69,7 +66,7 @@
       &__post {
         &-body {
           &::after {
-            top: 25%;
+            top: 40%;
           }
         }
       }

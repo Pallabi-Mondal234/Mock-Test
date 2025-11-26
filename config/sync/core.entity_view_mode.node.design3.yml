@@ -1,0 +1,11 @@
+uuid: be90e8d2-13ed-4313-8d18-a87b078a444c
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: node.design3
+label: Design3
+description: ''
+targetEntityType: node
+cache: true
